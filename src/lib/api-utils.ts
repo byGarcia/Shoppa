@@ -297,7 +297,7 @@ export const ApiResponse = {
  */
 export async function validateRequest<T>(
   request: Request,
-  schema: z.ZodSchema<T>
+  schema: z.ZodType<T>
 ): Promise<{ success: true; data: T } | { success: false; response: NextResponse }> {
   try {
     const body = await request.json();

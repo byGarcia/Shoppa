@@ -9,6 +9,14 @@ commit SHA rather than a number. When that changes, the versions here will follo
 
 ## Unreleased
 
+### Security
+
+- **Dependencies updated past their published advisories.** Next.js 16.4.6, `sharp` 0.35.6,
+  `next-auth` 5.0.0-beta.32, Zod 4.6.7 and Prisma 7.10.1. Three packages that Prisma and Next.js
+  pull in at older versions are raised through `overrides` in `pnpm-workspace.yaml`. Rebuild the
+  image to get them. There is no migration to run, open sessions stay valid and existing passkeys
+  are not affected.
+
 ### Changed
 
 - **Price-drop alerts skip drops of a few cents.** A reading below the reference used to send a

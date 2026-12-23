@@ -5,3 +5,12 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
+overrides:
+  # @prisma/config 7.10.1 pins effect 3.20.0 (GHSA-7589-6fvf-x4pw, fixed in
+  # 3.22.1). The Prisma CLI ships in the image: it runs the migrations at boot.
+  'effect@<=3.22.0': 3.22.1
+  # prisma 7.10.1 pins mysql2 3.24.4 (GHSA-f763-mv98-7rv9). Unused here, the
+  # database is PostgreSQL, but it ships with the CLI.
+  'mysql2@<3.25.0': 3.25.0
+  # Reached through next > styled-jsx > @babel/core (GHSA-rfgr-cjwv-66j6).
+  'semver@>=6.0.0 <6.3.2': 6.3.2

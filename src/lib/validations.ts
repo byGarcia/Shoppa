@@ -47,7 +47,7 @@ export const clearCheckedSchema = z.union(
     z.object({ storeId: z.string().nullable() }).strict(),
     z.object({ all: z.literal(true) }).strict(),
   ],
-  { errorMap: () => ({ message: "validation.clearInvalid" }) },
+  { error: "validation.clearInvalid" },
 );
 
 export const ingestSchema = z.object({
